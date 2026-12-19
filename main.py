@@ -1,17 +1,11 @@
 import os
-def solve(s):
-  for a, b in r:
-    if s[a]>=s[b]>"0": return
-  i=s.find("0")
-  if i == -1:
-    print(*s, file=open(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")+"/"+k[:-2]+"out", "w"))
-    exit()
-  b=s[i-i%n:][:n]+s[i%n::n]
-  for d in map(str, range(1, n+1)):
-    if d not in b:solve(s.replace("0", d, 1))
-s=os.environ.get("MAKEFUN_INPUT_DIR", "/input")+"/"
-k, = os.listdir(s)
-n, *s=open(s+k)
+n, * file=open('/input/'+os.listdir('/input/')[0])
 n=int(n)
-r=[(int(b)+int(a)*n-n-1, int(d)+int(c)*n-n-1)[::61-ord(s)] for a, b, s, c, d in map(str.split, s[n+1:])]
-solve("".join(s[:n])[::2])
+def fib(rows):
+    for a,i in([int(a[0])*n+~n+int(a[2]), int(a[6])*n+~n+int(a[8])][::61-ord(a[4])]  for a in file[n+1:]):
+        if rows[a]>=rows[i]>"0":return
+    i=rows.find("0")
+    if i == -1:exit(print(*rows, file=open('/output/'+os.listdir('/input/')[0][:-2]+'out','w')))
+    for a in map(str,range(n+1)):
+        if not a in rows[i-i%n:][:n]+rows[i%n::n]: fib(rows[:i]+a+rows[i+1:])
+fib("".join(file[:n])[::2])
